@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Analytics - LNTU Project</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        button {
+            background-color: #0275d8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #025aa5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Тестування Firebase Analytics</h1>
+        <p>Натисніть кнопку нижче, щоб відправити подію "button_click" в консоль Firebase.</p>
+        
+        <button id="trackButton">Надіслати подію</button>
+    </div>
+
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+        import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCcBbohF7Z2b2XPtiQftl4mpji5Pd1_oME",
+            authDomain: "lntu-analytics-project.firebaseapp.com",
+            projectId: "lntu-analytics-project",
+            storageBucket: "lntu-analytics-project.firebasestorage.app",
+            messagingSenderId: "574510465027",
+            appId: "1:574510465027:web:4b1f51f942a1e106034e36",
+            measurementId: "G-KS5HSJ6ZRZ"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+
+        // Функція для відстеження кліку
+        const btn = document.getElementById('trackButton');
+        btn.addEventListener('click', () => {
+            // Відправка кастомної події
+            logEvent(analytics, 'button_click', {
+                content_type: 'button',
+                item_id: 'main_registration_btn'
+            });
+            
+            alert('Подія успішно надіслана до Firebase!');
+            console.log('Event button_click logged');
+        });
+    </script>
+
+</body>
+</html>
